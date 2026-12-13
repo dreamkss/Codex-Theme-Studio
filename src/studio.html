@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>拾色 · Codex 主题工坊</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<header class="appbar"><div class="barcontent">
+  <div class="brand"><!--ICON--><b>拾色</b><span>Codex 主题工坊</span></div>
+  <div class="actions">
+    <button class="plain" id="library" aria-label="我的方案" title="我的方案"><i data-icon="folder"></i><span>我的方案</span></button>
+    <button class="outline" id="save" aria-label="保存方案" title="保存方案"><i data-icon="bookmark"></i><span>保存方案</span></button>
+    <button class="primary" id="export"><i data-icon="download"></i>导出主题</button>
+  </div>
+</div></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<main>
+ <section class="stage">
+  <div class="stagehead">
+    <button id="rename" title="重命名方案"><b id="title"></b><i data-icon="pencil"></i></button>
+    <div class="stageops">
+      <div class="segments mode" id="modes"><button data-mode="native">原生主题</button><button data-mode="skin">壁纸主题</button></div>
+      <button class="icon" id="undo" aria-label="撤销" title="撤销 (Ctrl / ⌘ Z)"><i data-icon="undo"></i></button>
+      <button class="icon" id="redo" aria-label="重做" title="重做"><i data-icon="redo"></i></button>
+    </div>
+  </div>
+  <div class="preview" id="preview" aria-label="Codex 样式模拟预览">
+    <div class="mini" id="mini">
+      <div class="wall" id="wall"></div><div id="shade"></div>
+      <aside id="rail">
+        <div class="minibar"><span class="lights"><b></b><b></b><b></b></span><i data-icon="panel"></i></div>
+        <div class="minimenu">
+          <button data-scene="home"><i data-icon="square"></i>新对话</button>
+          <div><i data-icon="search"></i>搜索</div>
+          <div><i data-icon="blocks"></i>插件</div>
+        </div>
+        <div class="project"><span>项目</span><i data-icon="plus"></i></div>
+        <div class="minimenu projects">
+          <div><i data-icon="folder"></i>Aurora</div>
+          <button data-scene="chat" class="chatlink">重构色彩系统</button>
+          <div class="indent">优化加载动效</div>
+          <div><i data-icon="folder"></i>Playground</div>
+          <div class="indent">绘制山间日落</div>
+        </div>
+        <div class="account"><span>J</span>本地工作区<i data-icon="gear"></i></div>
+      </aside>
+      <div class="desk">
+        <div class="minibar">
+          <button id="fold" title="展开或收起预览侧栏" aria-label="切换预览侧栏"><i data-icon="panel"></i></button>
+          <span class="navTitle">Aurora</span>
+          <i data-icon="down"></i><span class="spacer"></span><i data-icon="terminal"></i><i data-icon="more"></i>
+        </div>
+        <div class="workspace">
+          <div id="home"><div class="welcome"><i data-icon="terminal"></i></div><h1>今天想做点什么？</h1></div>
+          <div id="chat" hidden>
+            <div class="chatbox">
+              <div class="bubble">给首页换一套配色</div>
+              <div class="reply"><span class="skilltag">✧ 设计</span> 已更新按钮和背景色，预览一下效果吧。</div>
+              <div class="code"><div>theme.css</div>
+                <code><span>  .workspace {</span><del>−   color: inherit;</del><ins>+   color: <b id="codeInk"></b>;</ins><ins>+   background: <b id="codeBg"></b>;</ins><span>  }</span></code>
+              </div>
+            </div>
+          </div>
+          <div class="composer">
+            <div id="ghost">描述任务，或输入 / 查看命令</div>
+            <div class="composefoot"><i data-icon="plus"></i><span class="spacer"></span><span>Codex</span><i data-icon="down"></i><button class="send" title="切换对话预览" aria-label="切换对话预览" id="simulate"><i data-icon="up"></i></button></div>
+          </div>
+          <div class="workrow"><i data-icon="monitor"></i> 本地 <i data-icon="down"></i> <i data-icon="branch"></i> main</div>
+        </div>
+      </div>
+    </div>
+    <div class="under">
+      <span class="live"><b></b>模拟预览</span>
+      <div class="scenecontrols"><button data-scene="home"><i data-icon="home"></i>首页</button><button data-scene="chat"><i data-icon="chat"></i>对话</button></div>
+      <button class="icon" id="expand" aria-label="放大预览" title="放大预览"><i data-icon="expand"></i></button>
+    </div>
+  </div>
+  <div class="collection">
+    <div class="subhead"><h2>灵感预设</h2><button id="shuffle" class="link"><i data-icon="shuffle"></i>随机调色</button></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+ </section>
+ <section class="inspector">
+   <div class="subhead"><h2>外观设置</h2><button class="plain" id="reset"><i data-icon="reset"></i>重置</button></div>
+   <div class="tabs" id="tabs"><button data-tab="colors">配色</button><button data-tab="type">字体</button><button data-tab="wallpaper">壁纸</button><button data-tab="glass">质感</button></div>
+   <div id="settings"></div>
+   <div class="sidebottom">
+    <button id="import" class="outline"><i data-icon="import"></i>导入主题或方案</button>
+   </div>
+ </section>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <div class="subhead"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div id="modal"></div>
+  <div id="message" role="status" aria-live="polite"></div>
+</dialog>
+<input id="upload" type="file" hidden accept="image/jpeg,image/png,image/webp">
+<script id="initial" type="application/json">null</script>
+<script>
+/*LOGIC*/
+</script>
+</body></html>

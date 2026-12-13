@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-palette",
+  "version": "1.0.0",
+  "description": "本地 Codex 桌面主题编辑器。支持主题码、配色预览、对比度检查与 Dream Skin ZIP 导出。",
+  "keywords": [
+    "theme",
+    "appearance",
+    "codex",
+    "配色",
+    "壁纸"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "拾色 · Codex 主题工坊",
+        "shortDescription": "在本地设计和预览 Codex 桌面主题，导出配色、字体和可选壁纸。",
+        "longDescription": "用六套配色起步，在本地调整界面和代码字体、强调色与差异标记。支持 Codex 原生主题导入码，以及带背景图和玻璃效果的 Dream Skin 主题包。",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "打开拾色主题编辑器",
+          "设计一个深蓝底、薄荷色强调的 Codex 主题",
+          "帮我检查当前主题的文字对比度"
+        ],
+        "brandColor": "#6555DC",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "拾色 · Codex 主题工坊"
+  short_description: "自定义 Codex 桌面配色和字体，预览并导出原生主题或壁纸主题"
+  default_prompt: "用 $codex-theme 帮我设计一个适合长期阅读的 Codex 桌面主题。"

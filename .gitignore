@@ -1,0 +1,15 @@
+# Personal designs, exports and local test output
+/预设/*
+!/预设/原生主题/
+!/预设/壁纸主题/
+*.palette.json
+*.zip
+!/预设/壁纸主题/*.zip
+/.work/
+/releases/
+.check/
+node_modules/
+.env
+.env.*
+/.codex/
+.DS_Store

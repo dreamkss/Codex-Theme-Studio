@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>拾色 · Codex 主题工坊</title>
+  <style>:root{--key:#6552dd;--hover:#5342c6;--border:#e3e3eb;--sub:#747484;--fog:#f3f3f8;--dark:#20202c;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--dark);background:#f6f6fa}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,input,textarea,select{font:inherit;color:inherit;accent-color:var(--key)}
+button{cursor:pointer;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+button:disabled{cursor:default;opacity:.36}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9485ff88;outline-offset:2px}
+input,select,textarea{border:1px solid var(--border);border-radius:9px;min-width:0;background:#fff;max-width:100%;padding:9px 11px}
+select{cursor:pointer}
+b,h1,h2,h3{font-weight:650}h2{font-size:17px;letter-spacing:.015em}h3{font-size:14px}
+[hidden]{display:none!important}
+i[data-icon]{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.22em;height:1.22em}svg{width:100%;height:100%;display:block}
+.appbar{background:white;border-bottom:1px solid var(--border)}
+.barcontent,main{width:min(100%,1550px);margin:auto;padding-inline:clamp(24px,4vw,72px)}
+.barcontent,.brand,.actions,.subhead,.stagehead,.stageops,.segments,.under,.live,.scenecontrols,.row,.tabs,.field,.foot,.colbox{display:flex;align-items:center}
+.barcontent,.subhead,.stagehead,.under,.row,.field{justify-content:space-between}
+.barcontent{height:74px}.brand{gap:10px}.brand>svg{width:36px;height:36px}.brand b{font-size:22px;letter-spacing:.06em}
+.brand span{padding-left:18px;margin-left:8px;border-left:1px solid var(--border);font-size:14px;color:#6a6a7a}
+.actions{gap:12px}.actions .plain{margin-right:7px}
+.primary,.outline,.plain,.icon,.link,.scenecontrols button,.tabs button,.segments button{font-weight:500;border-radius:9px;min-height:36px}
+.primary,.outline{height:39px;padding:0 17px}
+.primary{color:white;background:var(--key);box-shadow:0 2px 4px #4f36ab24,inset 0 1px 1px #ffffff4d}
+.primary:hover{background:var(--hover)}.outline{background:white;border:1px solid #dbdbe5;box-shadow:0 1px 2px #20203009}
+.outline:hover{border-color:#b5afdc;color:var(--key);background:#fbfaff}
+.plain,.icon{color:#666677}.actions .plain{color:#3a3a49}.plain{padding-inline:5px}
+.icon{width:32px;min-height:32px}
+.icon:hover:enabled,.plain:hover{background:var(--fog);color:var(--key)}.link{font-size:13px;color:var(--key);gap:6px}.link:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(312px,27vw,374px);gap:clamp(22px,2.6vw,42px);padding-top:clamp(24px,3.5vh,45px);padding-bottom:32px;align-items:start}
+.stage{min-width:0}.stagehead{margin-bottom:17px;gap:10px;min-height:39px}.stageops{gap:2px}.stagehead>#rename{min-width:0;max-width:52%;gap:12px}
+#rename b{font-size:22px;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis}#rename i{color:#878794;width:16px}#rename:hover i{color:var(--key)}
+.segments,.tabs{background:#f0f0f5;border-radius:10px;padding:4px;gap:2px}
+.segments button,.tabs button{color:#717180;font-size:13px;min-height:31px;flex:1}
+.segments button[aria-pressed=true],.tabs button[aria-pressed=true]{background:white;color:var(--key);box-shadow:0 1px 4px #24243b18}
+.segments button:hover,.tabs button:hover{color:var(--key)}
+.mode{margin-right:12px;background:#e9e9f1}
+.mode button{padding:0 14px}.mode button[aria-pressed=true]{color:#343441}
+.preview{overflow:hidden;border:1px solid #dedee9;border-radius:18px;background:white;box-shadow:0 7px 22px #26243a08,0 2px 3px #28263703}
+.mini{container-type:inline-size;isolation:isolate;position:relative;display:flex;overflow:hidden;aspect-ratio:1.824;max-height:64vh;min-height:380px;background:var(--surface);color:var(--ink);font-family:var(--ui);line-height:1.45}
+.mini button:hover{background-color:color-mix(in srgb,var(--ink) 12%,transparent)}
+.wall,#shade{position:absolute;inset:0;z-index:-2}
+.wall>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus) center}
+#shade{background:var(--shade);z-index:-1}
+.mini.native .wall,.mini.native #shade{display:none}
+.mini>*:is(aside,.desk){font-size:clamp(11px,calc(1.51cqw * var(--scale)),17px)}
+.mini aside{width:23%;background:var(--side);backdrop-filter:blur(var(--blur));border-right:1px solid var(--edge);display:flex;flex-direction:column;flex-shrink:0;padding:0 1.48cqw 1.75cqw;gap:1.45cqw}
+.minibar,.lights,.project,.minimenu>*,.account,.composefoot,.workrow{display:flex;align-items:center}
+.minibar{height:5.8cqw;min-height:36px;gap:1.3cqw;font-size:1.03em;justify-content:space-between}
+.minibar button{height:26px;width:26px;border-radius:6px;margin-left:-4px}
+.mini aside .minibar{width:100%;padding-left:.32cqw}
+.lights{gap:.61cqw}.lights b{height:1.13cqw;width:1.13cqw;min-width:6px;min-height:6px;border-radius:100%;background:#ff7167}
+.lights b:nth-child(2){background:#ffca56}.lights b:nth-child(3){background:#5ccd89}
+.project{color:color-mix(in srgb,var(--ink) 72%,transparent);font-weight:500;font-size:.9em;justify-content:space-between;margin-top:1.1cqw;padding:0 .73cqw}
+.minimenu{display:grid;gap:.28cqw}
+.minimenu>*{height:3.65cqw;min-height:24px;gap:1cqw;justify-content:flex-start;padding:0 .79cqw;border-radius:.74cqw;white-space:nowrap}
+.minimenu button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 17%,transparent);font-weight:550}
+.projects>.indent,.projects>.chatlink{padding-left:3.5cqw;font-size:.94em;opacity:.85}
+.account{margin-top:auto;gap:.9cqw;font-size:.93em;padding:0 .4cqw}
+.account span{display:grid;place-content:center;width:2.9cqw;height:2.9cqw;min-width:17px;min-height:17px;border-radius:50%;background:var(--accent);color:var(--accentText);font-weight:bold}
+.account i{margin-left:auto}
+.desk{min-width:0;flex:1;display:flex;flex-direction:column}
+.desk .minibar{padding:0 2.15cqw;gap:1.52cqw}.desk .minibar .navTitle{margin-right:-.9cqw;font-weight:500}
+.desk .minibar .navTitle+i{width:1em}.spacer{flex:1}
+.workspace{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:3.4cqw;min-height:0}
+#home{text-align:center;margin-bottom:2.9cqw}
+.welcome{display:inline-grid;place-content:center;border:2px solid currentColor;width:4.8cqw;height:4.05cqw;border-radius:1.32cqw;box-shadow:0 1px 12px #0c0c1e0d}
+.welcome i{width:3.01cqw;height:3.01cqw}
+h1{font-size:clamp(21px,3.21cqw,38px);font-weight:600;margin-top:1.24cqw;letter-spacing:.025em;line-height:1.3}
+.mini.skin #home,.mini.skin .desk>.minibar,.mini.skin .workrow{text-shadow:0 1px 10px var(--textShadow)}
+.composer,.workrow,#chat{width:min(79%,760px)}
+.composer{height:12cqw;min-height:82px;border:1px solid var(--edge);border-radius:var(--radius);backdrop-filter:blur(var(--blur));background:var(--box);display:flex;flex-direction:column;justify-content:space-between;padding:1.75cqw 1.64cqw 1.23cqw 1.85cqw;box-shadow:0 7px 25px #0d081416,0 1px 3px #19162309}
+#ghost{opacity:.72;font-size:1.02em}.composefoot{font-size:.88em;gap:.6cqw}
+.composefoot>i:first-child{font-size:1.4em}
+.send,.send:hover{height:3.65cqw;width:3.65cqw;min-height:23px;min-width:23px;border-radius:100%;font-size:1.3em;color:var(--accentText);background-color:var(--accent)!important;margin-left:.8cqw}
+.send:hover{filter:brightness(1.12)}
+.workrow{gap:.55cqw;margin-top:1.1cqw;font-size:.94em;padding:0 .65cqw;opacity:.88}
+.workrow i:last-child{margin-left:1cqw}
+#chat{margin-bottom:1.55cqw;max-height:65%;overflow:auto;scrollbar-width:thin}
+.inchat .workspace{justify-content:flex-end;padding-bottom:1.8cqw}
+.inchat .composer{height:9.2cqw;min-height:68px;padding-top:1.15cqw;padding-bottom:.95cqw}
+.inchat .workrow{display:none}
+.chatbox{font-size:1em;display:flex;flex-direction:column;gap:1.1cqw;padding:1.75cqw;border-radius:var(--radius);background:var(--msg);backdrop-filter:blur(var(--blur))}
+.bubble{align-self:flex-end;background:color-mix(in srgb,var(--accent) 20%,transparent);padding:.6cqw 1.28cqw;border-radius:1.15cqw}
+.skilltag{color:var(--skill);margin-right:.65cqw}
+.code{background:var(--panel);border:1px solid var(--edge);overflow:hidden;border-radius:calc(var(--radius)*.64);font-size:.97em}
+.code>div{padding:.53cqw 1cqw;border-bottom:1px solid var(--edge);font-size:.9em;opacity:.82}
+code{display:grid;white-space:pre;line-height:1.55;font-family:var(--code);padding:.63cqw 0}
+code>*{padding:0 1cqw;text-decoration:none}code ins{color:var(--added);background:color-mix(in srgb,var(--added) 9%,transparent)}code del{color:var(--removed);background:color-mix(in srgb,var(--removed) 9%,transparent)}
+.under{height:48px;padding:0 15px 0 19px;position:relative;color:var(--sub);font-size:12px}
+.live{gap:7px}.live b{width:7px;height:7px;background:#37b888;box-shadow:0 0 0 3px #edfaf4;border-radius:50%}
+.scenecontrols{gap:7px;position:absolute;left:50%;transform:translateX(-50%)}
+.scenecontrols button{min-height:29px;padding:0 11px;gap:6px;border-radius:7px;font-size:13px}
+.scenecontrols button[aria-pressed=true]{background:#f0edff;color:var(--key)}
+.scenecontrols button:hover{color:var(--key)}
+#expand{font-size:14px}.collection{margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.14vw,18px);margin-top:13px}
+.thumb{display:grid;min-width:0;text-align:left;color:#555564;font-size:13px;font-weight:450;gap:8px;justify-content:stretch}
+.thumb>div{position:relative;border-radius:11px;overflow:hidden;outline:2px solid transparent;outline-offset:2px;background:#dcdceb;transition:transform .2s}
+.thumb canvas{display:block;width:100%;aspect-ratio:1.73}
+.thumb:hover>div{transform:translateY(-2px)}.thumb[aria-pressed=true]>div{outline-color:var(--key)}
+.thumb[aria-pressed=true]{color:var(--key);font-weight:600}
+.thumb i[data-icon]{position:absolute;bottom:6px;right:6px;border-radius:100%;background:white;color:var(--key);width:18px;height:18px;padding:2px;box-shadow:0 2px 4px #13132b28;display:none}
+.thumb[aria-pressed=true] i{display:flex}.thumb i svg{stroke-width:3px}
+.full{overflow:hidden}.full .preview{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;border-radius:0;border:none}.full .mini{flex:auto;min-height:0;max-height:none;aspect-ratio:auto}.full .under{flex-shrink:0}
+.inspector{background:white;border:1px solid var(--border);border-radius:18px;padding:22px 23px;box-shadow:0 3px 14px #24243b03;display:flex;flex-direction:column;min-width:0;min-height:min(714px,calc(100vh - 140px))}
+.inspector .plain{gap:6px;font-size:13px;min-height:26px}
+.tabs{margin:18px 0 22px}.tabs button{font-size:14px;min-height:34px}
+#settings{display:flex;flex-direction:column;gap:17px}
+#settings .segments{gap:5px;background:#fff;padding:0}
+#settings .segments button{padding:8px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px}
+#settings .segments button[aria-pressed=true]{background:#f4f2ff;border-color:#bcb1ff;box-shadow:none}
+.legend{font-size:12px;color:var(--sub);line-height:1.7}
+.field,.row{gap:12px;font-size:14px}
+.colbox{position:relative;border-radius:9px;border:1px solid var(--border);padding:6px 9px;gap:10px;justify-content:flex-start;background:#fff}
+.swatch{position:relative;flex:none;border-radius:6px;border:1px solid #24243b11;width:23px;height:23px;cursor:pointer;overflow:hidden;display:block}
+.swatch:hover{outline:2px solid #d6d3eb}
+.swatch input{opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:pointer}
+.swatch:focus-within{outline:2px solid var(--key)}
+.colbox input[type=text]{width:74px;font:13px ui-monospace,"SFMono-Regular",Consolas,monospace;border:none;padding:0;text-transform:uppercase;color:#383847}
+.colbox:focus-within{border-color:var(--key)}
+.colbox input:focus-visible{outline:none}.colbox.invalid{border-color:#c53535}
+.fields{display:grid;gap:12px}.semantic{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.semantic label{display:flex;align-items:center;gap:8px;font-size:13px;color:#595966}
+.semantic .swatch{height:20px;width:20px}.semantic input{z-index:1}
+.section-title{font-size:14px;font-weight:550;margin-bottom:14px}
+.line{height:1px;background:#ededf3;margin:1px 0}
+.range{display:grid;gap:11px}.value{min-width:48px;text-align:center;background:var(--fog);line-height:24px;padding:0 6px;border-radius:6px;color:#525269;font:500 12px/25px ui-monospace,monospace}
+input[type=range]{appearance:none;border:none;border-radius:9px;height:5px;width:100%;padding:0;margin:5px 0;cursor:pointer;background:linear-gradient(90deg,var(--key) var(--val),#e9e9f2 var(--val))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;background:white;border:3px solid var(--key);border-radius:50%;box-shadow:0 1px 4px #15113240}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border:3px solid var(--key);background:white;border-radius:50%}
+.check{background:#f3f8f6;color:#297c64;font-size:12px;padding:9px 12px;border-radius:9px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.check.warn{background:#fff3e9;color:#a24f14}.check button{margin-left:auto;text-decoration:underline}
+.sidebottom{margin-top:auto;padding-top:21px}.sidebottom button{width:100%;font-size:13px}
+.toggle{position:relative;border-radius:14px;background:#dedee7;height:23px;width:40px;flex:none}
+.toggle::after{content:"";background:white;box-shadow:0 1px 3px #0002;width:17px;height:17px;border-radius:100%;position:absolute;left:3px;transition:transform .16s}
+.toggle[aria-pressed=true]{background:var(--key)}.toggle[aria-pressed=true]::after{transform:translateX(17px)}
+.selectlabel{display:grid;gap:9px}.selectlabel select{width:100%;font-size:13px}
+.typecard{background:var(--surface);color:var(--ink);padding:20px;border-radius:12px;font-family:var(--ui);font-size:calc(15px * var(--scale))}
+.typecard b{font-size:1.3em}.typecard code{color:var(--accent);font-size:.92em;white-space:pre-wrap}
+.drop{overflow:hidden;width:100%;min-height:146px;background:#ededf6;border-radius:11px;position:relative;border:2px solid transparent}
+.drop img,.drop canvas{width:100%;display:block;border-radius:9px;position:absolute;inset:0;object-fit:cover}
+.drop span{position:relative;z-index:1;color:white;background:#19192dbb;padding:8px 12px;display:inline-flex;align-items:center;gap:6px;border-radius:9px;font-size:13px}
+.drop.over{border-color:var(--key)}
+dialog{width:min(440px,calc(100% - 28px));border:1px solid var(--border);border-radius:19px;box-shadow:0 18px 80px #19172b30;padding:24px;color:var(--dark);max-height:90vh}
+dialog::backdrop{background:#1c1a3547;backdrop-filter:blur(3px)}
+dialog .subhead{margin-bottom:16px}dialog h2{font-size:19px}
+#modal{display:grid;gap:15px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#modal p{color:#59596e;font-size:13px;line-height:1.85}
+#modal textarea{font:12px/1.7 ui-monospace,monospace;width:100%;resize:vertical;min-height:98px;word-break:break-all;background:#f8f8fb}
+.foot{gap:10px;justify-content:flex-end;flex-wrap:wrap}.foot button{font-size:13px}
+#message:not(:empty){color:var(--key);padding-top:14px;font-size:13px}
+#notice{position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:20;padding:10px 18px;border-radius:11px;background:#222239;color:white;box-shadow:0 4px 14px #14142a19;max-width:90vw;pointer-events:none}
+#notice:empty{display:none}
+.savedrow{display:flex;align-items:center;gap:6px}.savedrow>.pick{flex:1;justify-content:flex-start;min-width:0;overflow:hidden;background:#f6f6fb;padding:12px;border-radius:10px}
+.savedrow .pick span{overflow:hidden;text-overflow:ellipsis}.savedrow .pick b{height:21px;width:21px;border-radius:7px;flex:none}
+@media(min-width:1500px){.inspector{padding:25px}#settings{gap:21px}.collection{margin-top:25px}}
+@media(max-width:1150px){.barcontent,main{padding-inline:24px}main{gap:22px}.inspector{padding:19px}.mini{min-height:390px}.mini aside{width:24%}.mode button{padding-inline:10px}.thumb{font-size:12px}.thumb canvas{aspect-ratio:1.5;object-fit:cover}}
+@media(max-width:970px){.barcontent,main{padding-inline:18px}main{gap:16px;grid-template-columns:minmax(0,1fr) 292px}.mini aside{display:none}.mini.force aside{display:flex;width:30%}.mini .minibar{padding-inline:12px}.mini>*:is(aside,.desk){font-size:12px}.gallery{grid-template-columns:repeat(3,1fr);gap:13px}.thumb canvas{aspect-ratio:2.45}.mode{margin-right:4px}#rename b{font-size:18px}.inspector{padding:17px}.composer,.workrow,#chat{width:84%}.minimenu>*{padding-inline:5px}.stageops .icon{width:28px}}
+@media(max-width:780px){.barcontent{height:63px}.brand{gap:6px}.brand span{display:none}.brand b{font-size:19px}.brand>svg{width:30px}.actions{gap:8px}.actions button{padding-inline:12px;font-size:13px}.actions .plain{margin:0}.actions .plain span{display:none}main{grid-template-columns:minmax(0,1fr);padding-top:18px}.inspector{min-height:0;padding:19px;order:2}.mini{min-height:0;aspect-ratio:1.6}.stagehead{margin-bottom:12px}.collection{margin-top:14px}.gallery{display:flex;overflow-x:auto;padding:5px 5px;margin:5px -5px 0;scrollbar-width:thin}.thumb{flex:1 0 90px;gap:6px}.thumb canvas{aspect-ratio:1.78}.sidebottom{padding-top:18px}.tabs{margin:15px 0}.collection h2,h2{font-size:16px}.mini.inchat{min-height:365px}.mini>*:is(aside,.desk){font-size:clamp(11px,2.1cqw,15px)}}
+@media(max-width:510px){.barcontent,main{padding-inline:13px}.brand b{font-size:18px}.brand>svg{width:28px}.actions button{padding-inline:10px;min-height:33px;height:35px}.actions button i{width:16px;height:16px}.actions .outline span{display:none}.stagehead{gap:4px}.stageops{gap:0}.mode button{padding-inline:8px;font-size:12px;min-height:27px}.mode{padding:3px}.stageops .icon{width:25px}.stagehead>#rename{gap:6px}#rename b{font-size:16px}#rename i{width:13px}.mini{min-height:276px}.welcome{width:30px;height:25px;border-radius:8px}.welcome i{width:19px;height:19px}h1{font-size:19px;margin-block:10px 6px}.composer{padding:12px;min-height:76px;border-radius:min(14px,var(--radius))}.composefoot,.workrow{gap:6px}.workrow{margin-top:8px}.desk .minibar{gap:10px}.under{height:42px;padding:0 10px 0 14px}.live{font-size:11px}.scenecontrols{gap:2px}.scenecontrols button{font-size:12px;padding-inline:8px}.mini.force aside{position:absolute;inset:0 auto 0 0;width:44%;z-index:2;padding:0 12px 12px;gap:8px}.mini.force .desk .minibar button{margin-left:46%}.mini.force .projects div:last-child{display:none}.chatbox{gap:8px;padding:11px;font-size:12px}#chat,.workrow,.composer{width:88%}.gallery{gap:12px}.preview{border-radius:14px}.actions{gap:6px}.inchat .workspace{padding-bottom:12px}.inchat .composer{padding:8px 12px}#chat{margin-bottom:8px}.code{padding:6px}.mini.force .projects{gap:0}.mini.force .projects>*{min-height:20px}.account{display:none}}
+.mini.folded aside{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.semantic-item{display:flex;align-items:center;gap:8px;font-size:13px;color:#595966}
+.section-title .link{min-height:21px;font-size:12px}
+#removePhoto:disabled{text-decoration:none}
+#modal input[type=file]{font-size:13px}
+#modal input[type=file]::file-selector-button{padding:5px 10px;background:var(--fog);color:var(--key);border:0;border-radius:6px;cursor:pointer;margin-right:10px}
+.foot .link{margin-right:auto}
+.typecard code{overflow-wrap:anywhere}
+@media(max-width:510px){#modal .foot{gap:6px}.foot button{padding-inline:9px}.mode button{min-width:auto}}
+.savedrow+.savedrow{margin-top:8px}
+.mini{width:100%}
+.mini aside{overflow-y:auto;scrollbar-width:thin}
+#modeNote{margin:0 2px}
+@media(min-width:971px) and (max-height:820px){main{padding-top:22px}.barcontent{height:64px}.stagehead{margin-bottom:12px}.collection{margin-top:12px}.gallery{margin-top:9px}.mini{max-height:calc(100vh - 364px);min-height:380px}.inspector{padding-block:18px}.tabs{margin:14px 0 17px}#settings{gap:14px}.sidebottom{padding-top:15px}.inspector{min-height:min(700px,calc(100vh - 110px))}}
+a.primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:500;border-radius:9px;text-decoration:none}
+a.primary[aria-disabled=true]{opacity:.58;cursor:progress}
+</style>
+</head>
+<body>
+<header class="appbar"><div class="barcontent">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <rect x="5" y="4" width="15" height="32" rx="5" transform="rotate(-13 12 20)" fill="#FC9476"/>
+  <rect x="13" y="3" width="15" height="34" rx="5" transform="rotate(13 20 20)" fill="#A893FF"/>
+  <rect x="6" y="14" width="34" height="15" rx="5" transform="rotate(-40 23 21.5)" fill="#6250DF"/>
+  <circle cx="15" cy="28.5" r="2.6" fill="#fff"/>
+</svg>
+<b>拾色</b><span>Codex 主题工坊</span></div>
+  <div class="actions">
+    <button class="plain" id="library" aria-label="我的方案" title="我的方案"><i data-icon="folder"></i><span>我的方案</span></button>
+    <button class="outline" id="save" aria-label="保存方案" title="保存方案"><i data-icon="bookmark"></i><span>保存方案</span></button>
+    <button class="primary" id="export"><i data-icon="download"></i>导出主题</button>
+  </div>
+</div></header>
+<div id="notice" role="status" aria-live="polite"></div>
+<main>
+ <section class="stage">
+  <div class="stagehead">
+    <button id="rename" title="重命名方案"><b id="title"></b><i data-icon="pencil"></i></button>
+    <div class="stageops">
+      <div class="segments mode" id="modes"><button data-mode="native">原生主题</button><button data-mode="skin">壁纸主题</button></div>
+      <button class="icon" id="undo" aria-label="撤销" title="撤销 (Ctrl / ⌘ Z)"><i data-icon="undo"></i></button>
+      <button class="icon" id="redo" aria-label="重做" title="重做"><i data-icon="redo"></i></button>
+    </div>
+  </div>
+  <div class="preview" id="preview" aria-label="Codex 样式模拟预览">
+    <div class="mini" id="mini">
+      <div class="wall" id="wall"></div><div id="shade"></div>
+      <aside id="rail">
+        <div class="minibar"><span class="lights"><b></b><b></b><b></b></span><i data-icon="panel"></i></div>
+        <div class="minimenu">
+          <button data-scene="home"><i data-icon="square"></i>新对话</button>
+          <div><i data-icon="search"></i>搜索</div>
+          <div><i data-icon="blocks"></i>插件</div>
+        </div>
+        <div class="project"><span>项目</span><i data-icon="plus"></i></div>
+        <div class="minimenu projects">
+          <div><i data-icon="folder"></i>Aurora</div>
+          <button data-scene="chat" class="chatlink">重构色彩系统</button>
+          <div class="indent">优化加载动效</div>
+          <div><i data-icon="folder"></i>Playground</div>
+          <div class="indent">绘制山间日落</div>
+        </div>
+        <div class="account"><span>J</span>本地工作区<i data-icon="gear"></i></div>
+      </aside>
+      <div class="desk">
+        <div class="minibar">
+          <button id="fold" title="展开或收起预览侧栏" aria-label="切换预览侧栏"><i data-icon="panel"></i></button>
+          <span class="navTitle">Aurora</span>
+          <i data-icon="down"></i><span class="spacer"></span><i data-icon="terminal"></i><i data-icon="more"></i>
+        </div>
+        <div class="workspace">
+          <div id="home"><div class="welcome"><i data-icon="terminal"></i></div><h1>今天想做点什么？</h1></div>
+          <div id="chat" hidden>
+            <div class="chatbox">
+              <div class="bubble">给首页换一套配色</div>
+              <div class="reply"><span class="skilltag">✧ 设计</span> 已更新按钮和背景色，预览一下效果吧。</div>
+              <div class="code"><div>theme.css</div>
+                <code><span>  .workspace {</span><del>−   color: inherit;</del><ins>+   color: <b id="codeInk"></b>;</ins><ins>+   background: <b id="codeBg"></b>;</ins><span>  }</span></code>
+              </div>
+            </div>
+          </div>
+          <div class="composer">
+            <div id="ghost">描述任务，或输入 / 查看命令</div>
+            <div class="composefoot"><i data-icon="plus"></i><span class="spacer"></span><span>Codex</span><i data-icon="down"></i><button class="send" title="切换对话预览" aria-label="切换对话预览" id="simulate"><i data-icon="up"></i></button></div>
+          </div>
+          <div class="workrow"><i data-icon="monitor"></i> 本地 <i data-icon="down"></i> <i data-icon="branch"></i> main</div>
+        </div>
+      </div>
+    </div>
+    <div class="under">
+      <span class="live"><b></b>模拟预览</span>
+      <div class="scenecontrols"><button data-scene="home"><i data-icon="home"></i>首页</button><button data-scene="chat"><i data-icon="chat"></i>对话</button></div>
+      <button class="icon" id="expand" aria-label="放大预览" title="放大预览"><i data-icon="expand"></i></button>
+    </div>
+  </div>
+  <div class="collection">
+    <div class="subhead"><h2>灵感预设</h2><button id="shuffle" class="link"><i data-icon="shuffle"></i>随机调色</button></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+ </section>
+ <section class="inspector">
+   <div class="subhead"><h2>外观设置</h2><button class="plain" id="reset"><i data-icon="reset"></i>重置</button></div>
+   <div class="tabs" id="tabs"><button data-tab="colors">配色</button><button data-tab="type">字体</button><button data-tab="wallpaper">壁纸</button><button data-tab="glass">质感</button></div>
+   <div id="settings"></div>
+   <div class="sidebottom">
+    <button id="import" class="outline"><i data-icon="import"></i>导入主题或方案</button>
+   </div>
+ </section>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <div class="subhead"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div id="modal"></div>
+  <div id="message" role="status" aria-live="polite"></div>
+</dialog>
+<input id="upload" type="file" hidden accept="image/jpeg,image/png,image/webp">
+<script id="initial" type="application/json">null</script>
+<script>
+(function(){
+'use strict';
+// Shared by the static editor and the offline CLI. No dependency on a host app.
+const prefix = 'codex-theme-v1:';
+const presets = [
+  ['dusk','暮色群山','dark','#221E38','#FCF7FF','#CFB7FF','#78E8BA','#FF979B','#DBACFF',60],
+  ['mist','青岚山水','light','#F0F7F3','#152E2D','#0C7569','#10754C','#BB4458','#6E52B1',48],
+  ['nights','极光之夜','dark','#0B222D','#E3FAFC','#6CEBD1','#67E9AA','#FF949D','#9EBFFF',62],
+  ['dunes','奶油沙丘','light','#FFF6E8','#43302A','#A74627','#257047','#B33B4B','#804898',46],
+  ['moon','深海月光','dark','#101B34','#F0F7FF','#8CBDFF','#56DFAD','#FFA0AC','#BDA5FF',65],
+  ['blossom','樱花信笺','light','#FFF2F5','#482637','#AD3965','#24735B','#C13736','#8058BE',50],
+];
+const defaults = { blur:16, radius:18, side:26, composer:22, message:18, dim:12, focus:50, size:14, contrast:60 };
+const ranges = {blur:[0,30],radius:[0,28],side:[0,95],composer:[0,95],message:[0,95],dim:[0,75],focus:[0,100],size:[12,20],contrast:[0,100]};
+const fields=['surface','ink','accent','added','removed','skill'];
+function preset(id='dusk'){
+  const p=presets.find(p=>p[0]===id);
+  if(!p) throw Error('找不到配色方案');
+  const [wall,name,variant,surface,ink,accent,added,removed,skill,contrast]=p;
+  return {...defaults,wall,name,variant,surface,ink,accent,added,removed,skill,contrast,codeId:'codex',
+    uiFont:null,codeFont:null,opaque:true,photo:null,mode:'skin'};
+}
+function rgb(h){return h.slice(1).match(/../g).map(x=>parseInt(x,16))}
+function mix(a,b,t){
+  const end=rgb(b);
+  return '#'+rgb(a).map((v,i)=>Math.round(v*(1-t)+end[i]*t).toString(16).padStart(2,'0')).join('').toUpperCase()
+}
+function ratio(a,b){
+  const lum=h=>rgb(h).reduce((total,x,i)=>{
+    const v=x/255;
+    return total+[.2126,.7152,.0722][i]*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+  },.05);
+  const x=lum(a),y=lum(b); return Math.max(x/y,y/x);
+}
+function legible(bg){return ratio(bg,'#FFFFFF')>=ratio(bg,'#000000')?'#FFFFFF':'#000000'}
+function palette(s){
+  const dark=s.variant==='dark',base=s.surface;
+  return {panel:mix(base,dark?'#080813':'#FFFFFF',.13+s.contrast*.003),
+    elevated:mix(base,'#FFFFFF',.015+s.contrast*.00125),
+    muted:mix(base,s.ink,.68),line:mix(base,s.ink,.09+s.contrast*.0018)};
+}
+function ensure(ok,message){if(!ok)throw Error(message)}
+function validate(src){
+  ensure(src&&typeof src==='object'&&!Array.isArray(src),'无法识别主题');
+  const s=preset(src.wall);
+  for(const k of Object.keys(s)) if(Object.hasOwn(src,k))s[k]=src[k];
+  ensure(typeof s.name==='string'&&s.name.trim()&&s.name.length<=48&&!/[\u0000-\u001f\u007f]/.test(s.name),'主题名需为 1–48 个字符');
+  s.name=s.name.trim();
+  ensure(['dark','light'].includes(s.variant)&&['skin','native'].includes(s.mode),'主题模式无效');
+  ensure(typeof s.opaque==='boolean','侧栏设置无效');
+  ensure(typeof s.codeId==='string'&&/^[a-z0-9._-]{1,80}$/i.test(s.codeId),'代码主题 ID 无效');
+  for(const k of fields){
+    ensure(typeof s[k]==='string'&&/^#[0-9a-f]{6}$/i.test(s[k]),'颜色需要 6 位十六进制值');
+    s[k]=s[k].toUpperCase();
+  }
+  for(const k of ['uiFont','codeFont']){
+    ensure(s[k]===null||(typeof s[k]==='string'&&s[k].trim()&&s[k].length<=400&&/^[\p{L}\p{N} ._,'"-]+$/u.test(s[k])),'字体仅支持本机字体名或字体列表');
+  }
+  for(const [k,[min,max]] of Object.entries(ranges)){
+    ensure(Number.isInteger(s[k])&&s[k]>=min&&s[k]<=max,'参数超出范围 · '+k);
+  }
+  ensure(s.photo===null||(typeof s.photo==='string'&&s.photo.length<4500000&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(s.photo)),'壁纸数据无效或过大');
+  return s;
+}
+function nativeCode(data){
+  const s=validate(data);
+  const {accent,contrast,ink,surface,variant}=s;
+  return prefix+JSON.stringify({codeThemeId:s.codeId,theme:{accent,contrast,fonts:{code:s.codeFont,ui:s.uiFont},ink,
+    opaqueWindows:s.opaque,semanticColors:{diffAdded:s.added,diffRemoved:s.removed,skill:s.skill},surface},variant});
+}
+function importTheme(text){
+  ensure(typeof text==='string'&&text.length<=5000000,'内容为空或超出大小限制');
+  text=text.trim();
+  let d;
+  try { d=JSON.parse(text.startsWith(prefix)?text.slice(prefix.length):text) } catch { throw Error('请粘贴完整的 Codex 主题码，或选择拾色方案文件') }
+  if(d?.format==='palette-studio/1'){
+    ensure(d.settings?.wall&&d.settings?.surface&&d.settings?.name,'方案缺少字段');
+    return validate(d.settings);
+  }
+  const t=d?.theme;
+  ensure(t&&t.semanticColors&&t.fonts&&typeof d.codeThemeId==='string','缺少 Codex 主题字段');
+  return validate({...preset(d.variant==='dark'?'moon':'mist'),name:'导入的配色',mode:'native',variant:d.variant,codeId:d.codeThemeId,
+    accent:t.accent,ink:t.ink,surface:t.surface,opaque:t.opaqueWindows,contrast:t.contrast,codeFont:t.fonts.code,uiFont:t.fonts.ui,
+    added:t.semanticColors.diffAdded,removed:t.semanticColors.diffRemoved,skill:t.semanticColors.skill});
+}
+function projectFile(s){return JSON.stringify({format:'palette-studio/1',settings:validate(s)},null,2)}
+const rgba=(hex,pct)=>'rgba('+rgb(hex).join(', ')+', '+((100-pct)/100).toFixed(2)+')';
+const utf=s=>new TextEncoder().encode(s);
+const crcTable=Array.from({length:256},(_,n)=>{
+  for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;
+  return n>>>0;
+});
+function crc32(bytes){let n=-1; for(const b of bytes)n=(n>>>8)^crcTable[(n^b)&255];return (n^-1)>>>0}
+function skinFiles(data,jpeg){
+  const s=validate(data),p=palette(s);
+  ensure(jpeg instanceof Uint8Array&&jpeg.length>=4&&jpeg.length<=10485760&&jpeg[0]===255&&jpeg[1]===216&&jpeg.at(-2)===255&&jpeg.at(-1)===217,'壁纸需要有效的 JPEG 文件');
+  const id='palette-'+crc32(utf(JSON.stringify({...s,photo:null}))).toString(16)+'-'+crc32(jpeg).toString(16);
+  const theme={schemaVersion:1,id,name:s.name,image:'background.jpg',appearance:s.variant,
+    art:{focusX:s.focus/100,focusY:.5,safeArea:'none',taskMode:'full'},
+    colors:{background:s.surface,panel:p.panel,panelAlt:p.elevated,accent:s.accent,accentAlt:mix(s.accent,s.ink,.25),
+      text:s.ink,muted:p.muted,secondary:s.skill,highlight:s.accent,line:p.line}};
+  const blur='backdrop-filter: blur('+s.blur+'px);';
+  const block=(part,v)=>'[data-ds-part="'+part+'"] { '+v+' }';
+  const r='border-radius: '+s.radius+'px;';
+  const font=['system-ui','serif','sans-serif','monospace','ui-monospace','ui-rounded'].includes(s.uiFont)?'font-family: '+s.uiFont+';':'';
+  const css=[block('root','color: '+s.ink+'; font-size: '+s.size+'px; '+font),
+    block('sidebar','background-color: '+rgba(p.panel,s.side)+'; '+blur),
+    block('composer','background-color: '+rgba(p.elevated,s.composer)+'; '+blur+' '+r+' border-color: '+p.line+'; border-width: 1px; border-style: solid;'),
+    block('message','background-color: '+rgba(p.panel,s.message)+'; '+r+' font-size: '+s.size+'px;'),
+    block('dialog','background-color: '+p.panel+'; '+r)].join('\n');
+  return [['theme.json',utf(JSON.stringify(theme,null,2))],['theme.css',utf(css)],['background.jpg',jpeg]];
+}
+// ZIP "store", fixed file names. All theme values stay inside validated JSON and CSS.
+function skinZip(data,jpeg){
+  const files=skinFiles(data,jpeg),local=[],central=[];
+  let offset=0,centralLen=0;
+  function header(size,entries){
+    const b=new Uint8Array(size),v=new DataView(b.buffer);
+    for(const [addr,value,bits] of entries) v[bits===32?'setUint32':'setUint16'](addr,value,true);
+    return b;
+  }
+  for(const [key,bytes] of files){
+    const filename=utf(key),n=filename.length,c=crc32(bytes),l=bytes.length;
+    const meta=[[4,20],[12,33],[14,c,32],[18,l,32],[22,l,32],[26,n]];
+    local.push(header(30,[[0,0x04034B50,32],...meta]),filename,bytes);
+    central.push(header(46,[[0,0x02014B50,32],[4,20],...meta.map(([a,v,k])=>[a+2,v,k]),[42,offset,32]]),filename);
+    offset+=30+n+l;centralLen+=46+n;
+  }
+  return new Blob([...local,...central,header(22,[[0,0x06054B50,32],[8,files.length],[10,files.length],[12,centralLen,32],[16,offset,32]])],{type:'application/zip'});
+}
+
+// Six seeded landscapes. The thumbnail, live preview and exported wallpaper share one scene.
+const scenes={
+  dusk:{sky:['#383368','#9A6FA1','#F2A3A0','#FFCA9C','#F18A83'],sun:[1298,295,65,'#FFF3C4'],glow:'#FFB685',ridges:['#ED9084','#CB7083','#995B81','#704975','#503A6B','#352954','#221D3C','#161529']},
+  mist:{sky:['#8AB6B8','#C1D8CD','#F6EBD4','#FFEFCA','#DEE2D2'],sun:[1227,270,59,'#FFFCE1'],glow:'#FFE7BB',ridges:['#A2BBBB','#90B3AE','#72A29E','#588E8A','#417271','#2F6262','#204D50','#133B40']},
+  nights:{sky:['#061433','#0D3C5B','#338080','#76C7A1','#A4EAC2'],sun:[1180,167,22,'#E1F7F6'],glow:'#7ADFD6',ridges:['#49969A','#347B88','#286376','#1E5469','#164054','#102D42','#0A2035','#07152A']},
+  dunes:{sky:['#EFAB8E','#F6BE98','#FFE0AD','#FFF1CA','#FFD4A6'],sun:[1270,302,86,'#FFF9E3'],glow:'#FFCB83',ridges:['#F6C288','#EEB080','#DF916B','#D87B58','#B95D42','#A04636','#72312E','#4E2430']},
+  moon:{sky:['#070F29','#132654','#34599E','#81AAE6','#C4DEF7'],sun:[1270,244,61,'#F1FAFF'],glow:'#80B4FF',ridges:['#678BD3','#426AB5','#31589B','#274885','#1C3773','#112753','#0D1B3A','#080F27']},
+  blossom:{sky:['#B993C5','#DFA8C3','#FFCECB','#FFF1DC','#F9D3CA'],sun:[1190,338,71,'#FFF6DD'],glow:'#FFCF9D',ridges:['#E8A0AE','#CE839E','#BD6A91','#995579','#75416A','#5A3457','#452942','#33203C']}
+};
+function landscape(id, width=1600){
+  const canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=Math.round(width*9/16);
+  const c=canvas.getContext('2d',{alpha:false});
+  c.scale(width/1600,canvas.height/900);
+  const sc=scenes[id], [sx,sy,sr,light]=sc.sun;
+  let seed=201003+(Object.keys(scenes).indexOf(id)+7)*7919;
+  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const night=['moon','nights'].includes(id), sand=id==='dunes',lake=['mist','moon','nights'].includes(id);
+  function grad(y1,y2,colors){
+    const g=c.createLinearGradient(0,y1,0,y2);
+    colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g;
+  }
+  function disk(x,y,r,fill){c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()}
+  function glow(x,y,r,col,a){
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,col);g.addColorStop(1,col+'00');
+    c.globalAlpha=a;disk(x,y,r,g);c.globalAlpha=1;
+  }
+  c.fillStyle=grad(-10,686,sc.sky);c.fillRect(0,0,1600,900);
+  glow(280,420,670,sc.sky[0],.34);
+  glow(sx,sy+90,730,sc.glow,.51);
+  if(night||id==='dusk'){
+    for(let i=0;i<(night?670:130);i++){
+      let x=rand()*1600,y=rand()**1.85*405,r=rand()**2*1.5+.42;
+      c.globalAlpha=rand()*(1-y/438)*.92;
+      disk(x,y,r,'#FFFBE2');
+      if(i%21===0){c.fillStyle='#fff';c.fillRect(x-.5,y-r*3,1,r*6);c.fillRect(x-r*3,y-.5,r*6,1)}
+    }
+    c.globalAlpha=1;
+  }
+  if(id==='nights'){
+    c.globalCompositeOperation='screen';
+    for(let layer=0;layer<3;layer++){
+      for(let x=-3;x<=1602;x+=2){
+        const y=196+layer*54+86*Math.sin(x*.0049+layer*.9)+54*Math.cos(x*.0073+.5*layer)-.055*(x-760);
+        const h=180+48*rand()+64*Math.cos(x*.03);
+        const g=c.createLinearGradient(x-80,y-h,x,y);
+        const tint=['#679AFF','#30F9D7','#93FF9D'][layer];
+        g.addColorStop(0,tint+'00');g.addColorStop(.88,tint+'A6');g.addColorStop(1,tint+'00');
+        c.globalAlpha=.22+rand()*.31;c.strokeStyle=g;c.lineWidth=2.9;
+        c.beginPath();c.moveTo(x-80,y-h);c.lineTo(x,y);c.stroke()
+      }
+    }
+    c.globalCompositeOperation='source-over';c.globalAlpha=1;
+  }
+  glow(sx,sy,sr*3.4,sc.glow,.52);glow(sx,sy,sr*1.6,light,.32);
+  disk(sx,sy,sr,light);
+  if(!night){
+    for(let n=0;n<35;n++){
+      const x=rand()*1800-120,y=100+rand()**.75*365,span=70+rand()*240;
+      c.globalAlpha=.035+rand()*.12;
+      c.beginPath();c.moveTo(x-span,y+20);
+      for(let i=-1;i<=1;i+=.04)c.lineTo(x+i*span,y-i*18-(12+rand()*6)*Math.sin(Math.PI*(i+1)*.5));
+      c.lineTo(x+span,y-18);c.fillStyle=light;c.fill();
+    }
+    c.globalAlpha=1;
+  }
+  // A continuous height curve with fractal detail for each ridge.
+  function ridge(layer){
+    const phases=Array.from({length:9},()=>rand()*Math.PI*2);
+    const offset=[428,468,507,555,619,690,751,824][layer]+(lake?-26:0);
+    const shape=x=>{
+      let y=offset-(60+layer*10)*((x-900)/920)**2;
+      y+=(sand?54:41)*Math.sin(x/(173+11*layer)+phases[0])+Math.sin(x/318+phases[1])*49;
+      if(!sand)for(let i=1;i<8;i++){
+        y+=(19+layer*1.25)*.6**(i-1)*Math.sin(x/83*(2.13**(i-1))+phases[i]);
+      }
+      return y;
+    };
+    const col=sc.ridges[layer];
+    c.fillStyle=grad(offset-120,offset+145,[mix(col,sc.sky[3],layer>=6?.03:.11),col,mix(col,sc.ridges[7],.19)]);
+    c.beginPath();c.moveTo(-4,920);
+    for(let x=-4;x<=1606;x+=2)c.lineTo(x,shape(x));
+    c.lineTo(1605,920);c.closePath();c.fill();
+    if(!sand && layer>=4){
+      const tree=(x,y,h)=>{
+        c.beginPath();c.moveTo(x,y-h);
+        for(let i=1;i<=6;i++){
+          const w=h*i*.032*(.7+rand()*.55);
+          c.lineTo(x+w,y-h+i*h/6);c.lineTo(x+w*.5,y-h+i*h/6);
+        }
+        for(let i=6;i>0;i--){
+          const w=h*i*.032*(.7+rand()*.6);
+          c.lineTo(x-w,y-h+i*h/6); c.lineTo(x-w*.42,y-h+(i-1)*h/6);
+        }
+        c.closePath();c.fill();
+      };
+      for(let x=-3;x<1605;){
+        const h=(layer===7?88:layer===6?42:layer===5?18:7)*(.08+rand()**2)*(1+Math.max(0,x-1380)/178);
+        tree(x,shape(x)+h*.14,h);x+=.8+rand()*layer*.6;
+      }
+    }
+    if(layer<=3)glow(sx,sy+100,424+rand()*65,sc.glow,.13);
+  }
+  for(let i=0;i<(lake?5:8);i++)ridge(i);
+  if(lake){
+    const y=605;
+    c.save();c.beginPath();c.rect(0,y,1600,300);c.clip();c.translate(0,2*y);c.scale(1,-1);
+    c.drawImage(canvas,0,0,1600,900);c.restore();
+    c.fillStyle=grad(y,900,[sc.ridges[2]+'63',sc.ridges[5]+'B2']);c.fillRect(0,y,1600,305);
+    for(let i=0;i<1500;i++){
+      const x=rand()*1600,v=rand()*300;
+      c.globalAlpha=.09+rand()*.24;
+      c.fillStyle=Math.abs(x-sx)<17+v*.32*rand()?light:rand()>.5?sc.ridges[0]:sc.ridges[4];
+      c.fillRect(x,y+v,3+rand()*36,rand()*(.8+v/190));
+    }
+    c.globalAlpha=1;
+    if(id!=='mist')ridge(7);
+  }
+  if(!night && !sand){
+    c.strokeStyle=sc.ridges[6];c.globalAlpha=.75;c.lineCap='round';
+    for(const [x,y,r] of [[595,224,11],[635,203,14],[688,226,8],[657,239,6],[567,244,6]]){
+      c.beginPath();c.lineWidth=1.25+r/13;c.moveTo(x-r,y-r*.35);c.quadraticCurveTo(x-r*.3,y-r*.45,x,y);
+      c.quadraticCurveTo(x+r*.6,y-r*.69,x+r,y-r*.64);c.stroke();
+    }
+    c.globalAlpha=1;
+  }
+  if(id==='blossom'){
+    const branch=(x,y,l,angle,n)=>{
+      const bx=x+Math.cos(angle)*l,by=y+Math.sin(angle)*l;
+      c.strokeStyle='#542847';c.lineWidth=n**1.65*.82;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo((x+bx)/2,y,bx,by);c.stroke();
+      if(n>1){branch(bx,by,l*.81,angle+rand()*.58,n-1);branch(bx,by,l*.7,angle-rand()*.83,n-1)}
+      if(n<4)for(let k=0;k<29;k++)disk(bx+rand()*88-44,by+rand()*64-32,2+rand()*8,['#F2A2BE','#F9C0D1','#FFD6DC','#D5759B'][k%4]);
+    };
+    branch(1630,98,141,3.4,6);branch(1645,184,121,2.42,5)
+  }
+  const buf=c.getImageData(0,0,canvas.width,canvas.height),d=buf.data;
+  for(let i=0;i<d.length;i+=4){const v=(rand()+rand()-1)*8;d[i]+=v;d[i+1]+=v;d[i+2]+=v}
+  c.putImageData(buf,0,0);
+  return canvas;
+}
+
+const glyphs={
+  folder:'M3 7V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z M3 10h18',
+  bookmark:'M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4Z',
+  download:'M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4',
+  import:'M12 15V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4',
+  pencil:'M4 16 16 4a2.83 2.83 0 1 1 4 4L8 20l-5 1 1-5ZM14 6l4 4',
+  undo:'M9 5 4 10l5 5M4 10h11a6 6 0 0 1 6 6v3',
+  redo:'m15 5 5 5-5 5m5-5H9a6 6 0 0 0-6 6v3',
+  panel:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v16',
+  square:'M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M10 14l1-4 7-7a2.12 2.12 0 0 1 3 3l-7 7-4 1Z',
+  search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.5 15.5 21 21',
+  blocks:'M4 4h6v6H4zM15 3l6 2-2 6-6-2zM4 14h6v6H4zM14 14h6v6h-6z',
+  plus:'M12 5v14M5 12h14',down:'m6 9 6 6 6-6',up:'M12 20V4m-7 7 7-7 7 7',
+  gear:'m10 3 1-1h2l1 1 .5 2 2.2 1 2-.8L21 8l-1 2 .5 2 .5 2-2.2 4-2.1-.6-2.2 1L14 21h-4l-.5-2.6-2.2-1-2.1.6L3 14l.5-2L3 9l2.2-3.8 2 .8 2.2-1L10 3ZM15.4 12a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 0 1 6.8 0Z',
+  terminal:'m5 6 6 6-6 6m8 0h6',more:'M5 12h.5m6.25 0h.5m6.25 0h.5',
+  monitor:'M5 4h14a2 2 0 0 1 2 2v10H3V6a2 2 0 0 1 2-2ZM12 16v4M8 20h8',
+  branch:'M6 3v13m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM21 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm-3 3c0 9-10 4-12 7',
+  home:'M3 10l9-7 9 7v10H3V10ZM10 20v-6h4v6',
+  chat:'M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 3V6Z',
+  expand:'M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5',
+  shuffle:'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-1 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3',
+  reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',x:'M6 6l12 12M18 6 6 18',
+  sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  moon:'M20.7 14.6A9 9 0 1 1 9.4 3.3a8.6 8.6 0 0 0 11.3 11.3Z',
+  check:'m5 12 5 5L20 7',ok:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM8 12l3 3 5-6',
+  alert:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 7v6m0 3v.2',
+  trash:'M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7',
+  copy:'M9 9h11v12H9ZM15 6V3H4v12h2'
+};
+function icon(key){return '<i data-icon="'+key+'"></i>'}
+function icons(parent=document){
+  parent.querySelectorAll('i[data-icon]:empty').forEach(i=>{
+    i.setAttribute('aria-hidden','true');
+    i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+glyphs[i.dataset.icon]+'"/></svg>';
+  });
+}
+
+const $=id=>document.getElementById(id);
+const every=selector=>Array.from(document.querySelectorAll(selector));
+const bind=(id,fn)=>{$(id).onclick=fn};
+const attr=(el,state)=>el.setAttribute('aria-pressed',String(state));
+const press=(group,value)=>every('[data-'+group+']').forEach(el=>attr(el,el.dataset[group]===value));
+const undo=[],redo=[];
+let state=preset(),tab='colors',scene='home',editing=null,backgroundKey=null,timer;
+const mini=$('mini'),settings=$('settings'),dialog=$('dialog');
+function tell(text){
+  if(dialog.open){$('message').textContent=text;return}
+  clearTimeout(timer);$('notice').textContent=text;
+  timer=setTimeout(()=>$('notice').textContent='',3000);
+}
+function track(list,s){
+  list.push(s);
+  if(list.length>60)list.shift();
+  // Share the same image string across edits, and limit old photo memory.
+  const photos=new Set();
+  for(let i=list.length-1;i>=0;i--){
+    if(list[i].photo)photos.add(list[i].photo);
+    if(photos.size>4){list.splice(0,i+1);break}
+  }
+}
+function setState(changes,key=null){
+  const next=validate({...state,...changes});
+  if(Object.keys(next).every(k=>next[k]===state[k]))return;
+  if(!key||editing!==key)track(undo,state);
+  editing=key;redo.length=0;state=next;paint(!key);
+}
+function travel(from,to){
+  if(!from.length)return;
+  track(to,state);state=from.pop();editing=null;paint(true);
+}
+function wallpaper(s,width){
+  if(!s.photo)return landscape(s.wall,width);
+  const img=new Image();img.alt='';img.src=s.photo;return img;
+}
+function paint(rebuild){
+  const s=state,p=palette(s),skin=s.mode==='skin';
+  if(!skin&&['glass','wallpaper'].includes(tab))tab='colors';
+  const variables={
+    ...p,accent:s.accent,ink:s.ink,surface:s.surface,skill:s.skill,added:s.added,removed:s.removed,
+    accentText:legible(s.accent),scale:skin?s.size/14:1,ui:s.uiFont||'system-ui, sans-serif',
+    code:s.codeFont||'ui-monospace, monospace',shade:rgba(s.surface,100-s.dim),edge:p.line,
+    side:rgba(p.panel,skin?s.side:s.opaque?0:35),box:rgba(p.elevated,skin?s.composer:0),
+    msg:rgba(p.panel,skin?s.message:0),blur:(skin?s.blur:0)+'px',radius:(skin?s.radius:16)+'px',
+    focus:s.focus+'%',textShadow:rgba(s.surface,32)
+  };
+  for(const [k,v] of Object.entries(variables))document.documentElement.style.setProperty('--'+k,v);
+  if(skin&&backgroundKey!==(s.photo||s.wall)){
+    $('wall').replaceChildren(wallpaper(s,1920));backgroundKey=s.photo||s.wall;
+  }
+  mini.classList.toggle('skin',skin);mini.classList.toggle('native',!skin);
+  $('title').textContent=s.name;$('codeInk').textContent=s.ink;$('codeBg').textContent=s.surface;
+  $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;
+  press('mode',s.mode);press('preset',s.photo?'':s.wall);press('tab',tab);
+  if(rebuild)renderSettings();
+  syncFields();
+}
+function previewScene(next){
+  scene=next;press('scene',scene);mini.classList.toggle('inchat',scene==='chat');
+  $('home').hidden=scene!=='home';$('chat').hidden=scene!=='chat';
+}
+function expand(){
+  const active=document.body.classList.toggle('full');
+  $('expand').innerHTML=icon(active?'x':'expand');icons($('expand'));
+  $('expand').title=active?'退出放大预览 (Esc)':'放大预览';
+  $('expand').setAttribute('aria-label',$('expand').title);
+  for(const el of every('header,.stagehead,.collection,.inspector'))el.inert=active;
+  $('expand').focus({preventScroll:true});
+}
+function pickTab(t){
+  tab=t;
+  if((t==='glass'||t==='wallpaper')&&state.mode!=='skin'){
+    tell('已切换至壁纸主题，导出后可用 Dream Skin 加载');
+    setState({mode:'skin'});
+  }else paint(true);
+}
+function start(){
+  const initial=JSON.parse($('initial').textContent);
+  if(initial)state=validate(initial);
+  for(const [key,name] of presets){
+    const b=document.createElement('button');b.className='thumb';b.dataset.preset=key;
+    b.innerHTML='<div>'+icon('check')+'</div><span></span>';
+    b.lastChild.textContent=name;b.firstChild.prepend(landscape(key,360));
+    b.onclick=()=>setState({...preset(key),mode:state.mode});
+    $('gallery').append(b);
+  }
+  icons();
+  for(const b of every('[data-scene]'))b.onclick=()=>previewScene(b.dataset.scene);
+  for(const b of every('[data-tab]'))b.onclick=()=>pickTab(b.dataset.tab);
+  for(const b of every('[data-mode]'))b.onclick=()=>setState({mode:b.dataset.mode});
+  bind('fold',()=>mini.classList.toggle(matchMedia('(max-width:970px)').matches?'force':'folded'));
+  bind('simulate',()=>previewScene(scene==='home'?'chat':'home'));
+  bind('expand',expand);
+  bind('undo',()=>travel(undo,redo));bind('redo',()=>travel(redo,undo));
+  bind('reset',()=>setState({...preset(state.wall),mode:state.mode}));
+  bind('shuffle',()=>{
+    const options=presets.filter(row=>row[2]===state.variant&&row[0]!==state.wall);
+    const p=preset(options[Math.floor(Math.random()*options.length)][0]);
+    const amount=.33+Math.random()*.6;
+    const edit={};
+    for(const k of ['accent','surface','ink','skill'])edit[k]=mix(state[k],p[k],amount);
+    setState(edit);
+  });
+  bind('rename',()=>nameDialog(false));bind('save',()=>nameDialog(true));bind('library',libraryDialog);
+  bind('export',()=>exportDialog(state.mode));bind('import',importDialog);bind('close',()=>dialog.close());
+  $('upload').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)loadPhoto(file)};
+  document.addEventListener('keydown',e=>{
+    if(dialog.open||e.target.matches('input,select,textarea'))return;
+    if(e.key==='Escape'&&document.body.classList.contains('full'))expand();
+    if(!(e.ctrlKey||e.metaKey)||!['z','y'].includes(e.key.toLowerCase()))return;
+    e.preventDefault();
+    if(e.shiftKey||e.key.toLowerCase()==='y')travel(redo,undo);else travel(undo,redo);
+  });
+  previewScene('home');paint(true);
+}
+
+const labels={surface:'背景色',ink:'正文色',accent:'强调色',added:'新增',removed:'删除',skill:'技能',
+  size:'界面字号',dim:'背景蒙版',focus:'水平焦点',blur:'毛玻璃模糊',radius:'面板圆角',side:'侧边栏透明度',composer:'输入框透明度',message:'消息透明度',contrast:'界面对比度'};
+const line='<div class="line"></div>';
+function swatch(k){
+  return '<label class="swatch" title="选择'+labels[k]+'"><input aria-label="'+labels[k]+'" type="color" data-color="'+k+'"></label>';
+}
+function row(k){
+  return '<div class="field"><label for="hex-'+k+'">'+labels[k]+'</label><div class="colbox">'+swatch(k)+
+    '<input id="hex-'+k+'" type="text" maxlength="7" autocomplete="off" spellcheck="false" data-hex="'+k+'" aria-label="'+labels[k]+'色值"></div></div>';
+}
+function slider(k){
+  const [min,max]=ranges[k];
+  return '<label class="range"><span class="row">'+labels[k]+'<span id="val-'+k+'" class="value"></span></span>'+
+    '<input type="range" aria-label="'+labels[k]+'" data-range="'+k+'" min="'+min+'" max="'+max+'"></label>';
+}
+function syncFields(){
+  press('variant',state.variant);
+  for(const el of every('[data-range]')){
+    const k=el.dataset.range,[min,max]=ranges[k];
+    el.value=state[k];el.style.setProperty('--val',100*(state[k]-min)/(max-min)+'%');
+    $('val-'+k).textContent=state[k]+(['size','blur','radius'].includes(k)?' px':k==='contrast'?'':'%');
+  }
+  for(const el of every('[data-color]')){
+    const k=el.dataset.color;el.parentElement.style.background=state[k];
+    if(el.value.toUpperCase()!==state[k])el.value=state[k];
+    const hex=$('hex-'+k);
+    if(hex&&hex!==document.activeElement)hex.value=state[k];
+  }
+  if($('status')){
+    const score=ratio(state.ink,state.surface),ok=score>=4.5;
+    $('status').classList.toggle('warn',!ok);
+    $('status').innerHTML=icon(ok?'ok':'alert')+'正文与背景 '+score.toFixed(1)+' ∶ 1'+(ok?'　清晰':'　偏低 <button id="fix">自动调整</button>');
+    if(!ok)bind('fix',()=>setState({ink:legible(state.surface)}));
+    icons($('status'));
+  }
+}
+function fontField(key,title,fonts){
+  const f=document.createElement('label');f.className='selectlabel';f.textContent=title;
+  const select=document.createElement('select');select.setAttribute('aria-label',title);
+  const saved=state[key]||'';
+  for(const [v,n] of fonts)select.add(new Option(n,v));
+  if(!fonts.some(([v])=>v===saved))select.add(new Option(saved,saved));
+  select.add(new Option('自定义本机字体…','*'));select.value=saved;
+  select.onchange=()=>{
+    if(select.value==='*'){
+      select.value=saved;
+      showModal(title,'<p>输入本机已安装的字体名，也可以用英文逗号分隔多个名称。留空恢复默认字体。</p><input id="font" maxlength="400" aria-label="字体名" placeholder="例如 Noto Sans CJK SC"><div class="foot"><button class="primary" id="applyFont">确定</button></div>');
+      $('font').value=saved;$('font').focus();
+      bind('applyFont',()=>guard(()=>{setState({[key]:$('font').value.trim()||null});dialog.close()}));
+      enter('font','applyFont');
+    }else setState({[key]:select.value||null});
+  };
+  f.append(select);settings.append(f);
+}
+function renderSettings(){
+  settings.replaceChildren();
+  const skin=state.mode==='skin';
+  if(tab==='colors'){
+    settings.innerHTML='<div class="segments"><button data-variant="light">'+icon('sun')+'浅色</button><button data-variant="dark">'+icon('moon')+'深色</button></div>'+
+      '<div class="fields">'+['surface','ink','accent'].map(row).join('')+'</div>'+slider('contrast')+
+      line+'<div><div class="section-title row">语义色<button class="link" id="tryChat">预览代码</button></div>'+
+      '<div class="semantic">'+['added','removed','skill'].map(k=>'<div class="semantic-item">'+swatch(k)+labels[k]+'</div>').join('')+'</div></div>'+
+      '<div id="status" class="check" title="仅计算正文与纯色背景，不包括壁纸与透明效果"></div>'+
+      (skin?'<p class="legend" id="modeNote">壁纸效果需在 Dream Skin 中应用。仅更换配色和字体，可直接导出原生主题码。</p>':'<div class="row">半透明侧栏<button id="translucent" role="button" class="toggle" aria-label="半透明侧栏"></button></div>');
+    if(!skin){
+      attr($('translucent'),!state.opaque);bind('translucent',()=>setState({opaque:!state.opaque}));
+    }
+    bind('tryChat',()=>previewScene('chat'));
+    for(const b of every('[data-variant]'))b.onclick=()=>{
+      const variant=b.dataset.variant;
+      if(state.variant===variant)return;
+      const p=preset(variant==='dark'?'moon':'mist');
+      setState({variant,...Object.fromEntries(fields.map(k=>[k,p[k]]))});
+      tell('已切换配色，保留壁纸与字体设置，可撤销');
+    };
+  }else if(tab==='type'){
+    settings.innerHTML='<div class="typecard"><b>山色入窗 Aa</b><div>让每行文字都清晰易读。</div><code>const theme = "Aurora";</code></div>';
+    fontField('uiFont','界面字体',[['','跟随 Codex'],['system-ui','系统字体'],['serif','衬线体'],['sans-serif','无衬线体'],['monospace','等宽字体']]);
+    fontField('codeFont','代码字体',[['','跟随 Codex'],['monospace','系统等宽字体'],['JetBrains Mono','JetBrains Mono'],['Fira Code','Fira Code'],['Consolas','Consolas'],['Menlo','Menlo']]);
+    settings.insertAdjacentHTML('beforeend',(skin?slider('size'):'')+'<p class="legend">'+(skin?
+      '壁纸包支持通用界面字体和字号。自定义字体与代码字体请另存原生主题，在 Codex 中导入。':'字体需要预先安装在本机。字号可在 Codex 的外观设置中调整。')+'</p>');
+  }else if(tab==='wallpaper'){
+    settings.innerHTML='<button class="drop" id="drop"><span>'+icon('import')+'选择或拖入图片</span></button>'+
+      '<div class="row"><p class="legend">JPG、PNG 或 WebP，最大 10 MB</p><button class="link" id="removePhoto">恢复壁纸</button></div>'+
+       '<button id="extract" class="outline">'+icon('sun')+'从壁纸提取配色</button>'+line+slider('dim')+slider('focus')+'<p class="legend">横向有裁剪时，水平焦点决定保留的画面。图片仅在本机处理，导出的壁纸包与方案文件会包含它。</p>';
+    $('drop').prepend(wallpaper(state,520));$('removePhoto').disabled=!state.photo;
+    bind('extract',extractColors);bind('drop',()=>$('upload').click());bind('removePhoto',()=>setState({photo:null}));
+    $('drop').ondragover=e=>{e.preventDefault();e.currentTarget.classList.add('over')};
+    $('drop').ondragleave=e=>e.currentTarget.classList.remove('over');
+    $('drop').ondrop=e=>{e.preventDefault();e.currentTarget.classList.remove('over');loadPhoto(e.dataTransfer.files[0])};
+  }else{
+    settings.innerHTML=slider('blur')+slider('radius')+line+slider('side')+slider('composer')+slider('message')+
+      '<p class="legend">这些效果随 Dream Skin 壁纸包导出。切换到对话预览，可以查看消息背景。</p><button class="link" id="seeChat">'+icon('chat')+'预览对话</button>';
+    bind('seeChat',()=>previewScene('chat'));
+  }
+  icons(settings);
+  for(const el of every('[data-color],[data-range],[data-hex]')){
+    const {range,color,hex}=el.dataset,k=range||color||hex;
+    el.oninput=()=>{
+      let v=range?Number(el.value):el.value;
+      if(hex){
+        v=v.trim().replace(/^#?/,'#');
+        const bad=!/^#[\da-fA-F]{6}$/.test(v);
+        el.parentElement.classList.toggle('invalid',bad);el.setAttribute('aria-invalid',String(bad));
+        if(bad)return;
+      }
+      setState({[k]:v},k);
+    };
+    el.onchange=()=>{editing=null};
+    el.onblur=()=>{
+      editing=null;
+      if(hex){
+        if(el.parentElement.classList.contains('invalid'))tell('请输入 6 位十六进制色值，已恢复有效颜色');
+        el.parentElement.classList.remove('invalid');el.setAttribute('aria-invalid','false');el.value=state[k];
+      }
+    };
+    if(hex)el.onkeydown=e=>{if(e.key==='Enter')el.blur()};
+  }
+}
+function canvasFor(width,height){
+  const c=document.createElement('canvas');c.width=width;c.height=height;return c;
+}
+async function loadPhoto(file){
+  const before=state;
+  try{
+    ensure(file&&['image/png','image/jpeg','image/webp'].includes(file.type)&&file.size<=10485760,'请选择 10 MB 以内的 JPG、PNG 或 WebP 图片');
+    const bmp=await createImageBitmap(file);
+    try{
+      ensure(bmp.width*bmp.height<=50000000,'图片像素过多，请选择较小的图片');
+      const scale=Math.min(1,2200/Math.max(bmp.width,bmp.height));
+      const c=canvasFor(Math.max(1,Math.round(bmp.width*scale)),Math.max(1,Math.round(bmp.height*scale))),ctx=c.getContext('2d');
+      ctx.fillStyle=before.surface;ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bmp,0,0,c.width,c.height);
+      let photo=c.toDataURL('image/jpeg',.91);
+      if(photo.length>=4500000)photo=c.toDataURL('image/jpeg',.76);
+      ensure(state===before,'方案已切换，请重新选择图片');
+      setState({photo,mode:'skin'});tell('壁纸已载入');
+    }finally{bmp.close()}
+  }catch(error){tell(error.name==='Error'?error.message:'无法读取图片，请重新选择')}
+}
+
+// Weight recurring saturated tones more heavily than black or white highlights.
+async function extractColors(){
+  const before=state,source=$('wall').firstElementChild;
+  try{
+    if(source instanceof HTMLImageElement)await source.decode();
+    if(before!==state||tab!=='wallpaper')return;
+    const ctx=canvasFor(64,48).getContext('2d');
+    ctx.drawImage(source,0,0,64,48);
+    const data=ctx.getImageData(0,0,64,48).data,groups=new Map();
+    for(let i=0;i<data.length;i+=4){
+      const r=data[i],g=data[i+1],b=data[i+2],key=((r>>5)<<6)|((g>>5)<<3)|(b>>5);
+      const span=Math.max(r,g,b)-Math.min(r,g,b);
+      const bucket=groups.get(key)||{weight:0,n:0,r:0,g:0,b:0};
+      bucket.weight+=(18+span)**2;bucket.n++;bucket.r+=r;bucket.g+=g;bucket.b+=b;
+      groups.set(key,bucket);
+    }
+    const lead=[...groups.values()].sort((x,y)=>y.weight-x.weight)[0];
+    const tone='#'+[lead.r,lead.g,lead.b].map(sum=>Math.round(sum/lead.n).toString(16).padStart(2,'0')).join('');
+    const dark=state.variant==='dark';
+    const surface=mix(tone,dark?'#0C0D17':'#FFFFFF',dark ? .80 : .88);
+    const ink=mix(tone,dark?'#FFFFFF':'#11111A',.88);
+    let accent=tone;
+    for(let i=1;i<=20&&ratio(accent,surface)<4.5;i++)accent=mix(tone,ink,i/20);
+    setState({surface,ink,accent});
+    tell('已提取背景色、正文色与强调色，可在「配色」中微调');
+  }catch{tell('无法提取颜色，请尝试更换图片')}
+}
+
+let downloadLink=null;
+function releaseLink(){
+  if(!downloadLink)return;
+  const url=downloadLink;
+  downloadLink=null;
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+dialog.addEventListener('close',releaseLink);
+const storeKey='codex-palette/library/v1';
+function guard(fn){
+  try{return fn()}catch(error){tell(error.message||'操作失败，请重试')}
+}
+function enter(field,button){
+  $(field).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$(button).click()};
+}
+function showModal(title,markup){
+  releaseLink();
+  $('modalTitle').textContent=title;$('message').textContent='';
+  $('modal').innerHTML=markup;icons($('modal'));
+  if(!dialog.open)dialog.showModal();
+}
+function loadSaved(){
+  const items=JSON.parse(localStorage.getItem(storeKey)||'[]');
+  ensure(Array.isArray(items),'无法读取本机方案');return items.map(validate);
+}
+function filename(s){
+  return s.name.replace(/[^\p{L}\p{N} ._-]/gu,'_').replace(/^\.+|[. ]+$/g,'')||'Codex';
+}
+function download(data,name){
+  const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=name;
+  (dialog.open?$('modal'):document.body).append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function backup(s){
+  download(new Blob([projectFile(s)],{type:'application/json'}),filename(s)+'.palette.json');
+  tell('已生成方案文件，可用「导入主题或方案」重新编辑。');
+}
+function nameDialog(save){
+  showModal(save?'保存方案':'重命名方案',
+    '<label for="newName">方案名称</label><input id="newName" maxlength="48" autocomplete="off">'+
+    (save?'<p>保存在当前浏览器的本地存储中。换浏览器或搬动编辑器前，建议下载方案文件备份。方案会包含自选壁纸。</p>':'')+
+    '<div class="foot">'+(save?'<button class="link" id="saveAs">'+icon('download')+'下载方案文件</button>':'')+
+    '<button class="primary" id="confirmName">'+(save?'保存到本机':'确认')+'</button></div>');
+  $('newName').value=state.name;$('newName').select();enter('newName','confirmName');
+  const draft=()=>validate({...state,name:$('newName').value});
+  if(save)bind('saveAs',()=>guard(()=>backup(draft())));
+  bind('confirmName',()=>guard(()=>{
+    const data=draft();
+    if(save){
+      try{
+        const items=loadSaved();
+        const idx=items.findIndex(s=>s.name===data.name);
+        if(idx>=0){
+          if(!confirm('本机已有同名方案，确定覆盖？'))return;
+          items.splice(idx,1);
+        }
+        localStorage.setItem(storeKey,JSON.stringify([data,...items]));
+      }catch{return tell('本地存储不可用或空间不足，请下载方案文件保留当前设置。')}
+    }
+    setState(data);dialog.close();tell(save?'已保存到「我的方案」':'方案已重命名');
+  }));
+}
+function libraryDialog(){
+  showModal('我的方案','<div id="savedList"></div><button class="outline" id="fromFile">'+icon('import')+'导入主题或方案</button>');
+  bind('fromFile',importDialog);
+  const list=$('savedList');
+  try{
+    const items=loadSaved();
+    if(!items.length)list.innerHTML='<p>还没有方案。调好颜色后，点右上角「保存方案」即可收藏。</p>';
+    for(const s of items){
+      const row=document.createElement('div');row.className='savedrow';
+      row.innerHTML='<button class="pick"><b></b><b></b><span></span></button><button class="icon" aria-label="删除方案">'+icon('trash')+'</button>';
+      row.querySelector('span').textContent=s.name;
+      row.querySelectorAll('b').forEach((b,i)=>b.style.background=i?s.accent:s.surface);
+      row.firstChild.onclick=()=>{setState(s);dialog.close()};
+      row.lastChild.onclick=()=>guard(()=>{
+        if(!confirm('确定删除本机方案「'+s.name+'」？'))return;
+        localStorage.setItem(storeKey,JSON.stringify(loadSaved().filter(o=>o.name!==s.name)));
+        libraryDialog();
+      });
+      list.append(row);
+    }
+    icons(list);
+  }catch{tell('浏览器未允许读取本地存储，仍可用文件导入或导出。')}
+}
+async function verifyPhoto(s){
+  if(!s.photo)return;
+  const img=wallpaper(s);
+  try{await img.decode()}catch{throw Error('方案中的壁纸损坏，请重新选择文件')}
+  ensure(img.naturalWidth<=2200&&img.naturalHeight<=2200,'方案中的壁纸尺寸过大');
+}
+function importDialog(){
+  showModal('导入主题或方案','<p>粘贴 Codex 在「设置 → 外观」中复制的主题码，或选择之前导出的 TXT、拾色 JSON 文件。导入会更新预览，可撤销。</p>'+
+    '<textarea id="pasted" aria-label="主题码" spellcheck="false" maxlength="5000000" placeholder="codex-theme-v1:…"></textarea>'+
+    '<input type="file" id="fromDisk" aria-label="选择主题文件" accept=".txt,.json">'+
+    '<div class="foot"><button id="load" class="primary">导入预览</button></div>');
+  $('fromDisk').onchange=()=>{if($('fromDisk').files[0])$('pasted').value=''};
+  $('pasted').oninput=()=>{$('fromDisk').value=''};
+  bind('load',async e=>{
+    const btn=e.currentTarget;btn.disabled=true;
+    try{
+      const file=$('fromDisk').files[0];
+      ensure(!file||file.size<=5000000,'请选择 5 MB 以内的主题或方案');
+      const s=importTheme(file?await file.text():$('pasted').value);
+      await verifyPhoto(s);
+      if(!dialog.open||!btn.isConnected)return;
+      setState(s);dialog.close();tell('已载入预览，未更改 Codex 设置');
+    }catch(error){tell(error.message)}finally{btn.disabled=false}
+  });
+}
+async function skinArchive(s){
+  const img=wallpaper(s,2560);
+  if(s.photo)await img.decode();
+  const output=canvasFor(img.width,img.height);
+  const ctx=output.getContext('2d',{alpha:false});
+  ctx.drawImage(img,0,0);
+  ctx.fillStyle=rgba(s.surface,100-s.dim);ctx.fillRect(0,0,img.width,img.height);
+  const jpg=await new Promise(resolve=>output.toBlob(resolve,'image/jpeg',.94));
+  ensure(jpg,'壁纸编码失败');
+  return skinZip(s,new Uint8Array(await jpg.arrayBuffer()));
+}
+async function copyCode(){
+  const area=$('themeCode');
+  try{
+    await navigator.clipboard.writeText(area.value);
+  }catch{
+    area.select();
+    if(!document.execCommand('copy'))return tell('已选中主题码，请按 Ctrl / ⌘ + C 复制。');
+  }
+  tell('已复制，请到 Codex 的「设置 → 外观」中导入。');
+}
+function exportDialog(mode){
+  const s=state,native=mode==='native';
+  const picker='<div class="segments"><button data-out="native">原生主题</button><button data-out="skin">Dream Skin 壁纸包</button></div>';
+  const description=native?
+    '<p>先在 Codex 的「设置 → 外观」中复制旧主题留作备份，再选择'+(s.variant==='dark'?'深色':'浅色')+'主题，点击「导入」并粘贴下方主题码。</p>'+
+    '<textarea id="themeCode" aria-label="原生主题码" readonly spellcheck="false"></textarea>'+
+    '<p>包括配色、字体、对比度与侧栏选项。壁纸、模糊、圆角与字号需单独导出壁纸包。</p>':
+    '<p>在独立的 Codex Dream Skin 管理器中导入 ZIP，可使用壁纸、模糊、透明度和圆角。语义色和自定义字体请另行导入原生主题。</p>'+
+    '<p>ZIP 内含壁纸原图经缩放、叠色后的副本。应用时管理器会使用本机调试接口。此处仅生成文件，不会启动管理器。</p>';
+  const buttons=native?'<button class="outline" id="asText">下载 TXT</button><button class="primary" id="copyCode">'+icon('copy')+'复制主题码</button>':
+    '<a class="primary" id="zip" aria-disabled="true">正在打包…</a>';
+  showModal('导出主题',picker+description+'<div class="foot"><button class="link" id="backup">备份方案</button>'+buttons+'</div>');
+  for(const b of every('[data-out]'))b.onclick=()=>exportDialog(b.dataset.out);
+  press('out',mode);
+  bind('backup',()=>backup(s));
+  if(native){
+    $('themeCode').value=nativeCode(s);$('themeCode').onclick=e=>e.target.select();
+    bind('copyCode',copyCode);bind('asText',()=>download(nativeCode(s)+'\n',filename(s)+'.txt'));
+  }else{
+    const anchor=$('zip');
+    skinArchive(s).then(blob=>{
+      if(!anchor.isConnected||!dialog.open)return;
+      downloadLink=URL.createObjectURL(blob);
+      anchor.download=filename(s)+'.zip';anchor.href=downloadLink;
+      anchor.removeAttribute('aria-disabled');
+      anchor.innerHTML=icon('download')+'下载 ZIP';icons(anchor);
+      anchor.onclick=()=>tell('请保留 ZIP 格式，在 Dream Skin 中导入。');
+    }).catch(error=>{
+      if(anchor.isConnected&&dialog.open){anchor.textContent='打包失败';tell(error.message)}
+    });
+  }
+}
+
+start();
+})();
+</script>
+</body></html>
