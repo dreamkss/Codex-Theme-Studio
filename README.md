@@ -1,5 +1,7 @@
 # 拾色 · Codex 主题工坊
 
+[![CI](https://github.com/dreamkss/Codex-Theme-Studio/actions/workflows/ci.yml/badge.svg)](https://github.com/dreamkss/Codex-Theme-Studio/actions/workflows/ci.yml)
+
 在本机设计 Codex 桌面主题。[下载最新版](https://github.com/dreamkss/Codex-Theme-Studio/releases/latest) 并解压，在浏览器打开 `拾色.html` 就能离线试用，无需安装依赖。插件另提供 `$codex-theme` 入口，方便在会话里按描述生成主题。界面展示的是模拟预览，实际效果以客户端为准。
 
 ![拾色编辑器，暮色群山](预览.png)
